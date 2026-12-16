@@ -10,7 +10,7 @@ void curataInput(){
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 // Clasa de baza care reprezinta un zbor generic
-class Zbor{
+class Zbor {
 protected:
     string cod, destinatie; // Date comune vizibile si in clasele derivate
     double pret;            // Pretul de baza al zborului
@@ -33,30 +33,37 @@ public:
         numarZboruri--;
         cout<<"S-a sters zborul "<<cod<<"\n";
     }
+
     // Metoda statica: returneaza numarul curent de instante Zbor (inclusiv derivate) din memorie
     static int getNumarZboruri(){return numarZboruri;}
+
     // Getteri marcati const deoarece nu modifica starea obiectului
     string getCod() const {return cod;}
     string getDestinatie() const {return destinatie;}
     double getPret() const {return pret;}
+
     // Setteri cu validare pentru a evita date goale sau preturi negative/zero
     void setCod(string c){if(!c.empty()) cod=c; else cout<<"Cod invalid!\n";}
     void setDest(string d){if(!d.empty()) destinatie=d; else cout<<"Destinatie invalida!\n";}
     void setPret(double p){if(p>0) pret=p; else cout<<"Pret invalid!\n";}
+
     // Supraincarcarea metodei schimbaPret: setare directa sau modificare procentuala
     void schimbaPret(double pretNou){setPret(pretNou);}
     void schimbaPret(double procent, bool esteProcent){
         if(esteProcent) setPret(pret+pret*procent/100.0);
         else setPret(procent);
     }
+
     // Metode virtuale redefinite in clasele derivate pentru comportament polimorfic
     virtual double pretFinal() const {return pret;}
     virtual void afiseaza() const {
-        cout<<"Zbor "<<cod<<" -> "<<destinatie<<" | Pret final: "<<pretFinal()<<" EUR\n";
+        cout<<"Zbor "<<cod<<" -> "<<destinatie<<" -> Pret final: "<<pretFinal()<<" EUR\n";
     }
 };
+
 // Initializarea membrului static in afara clasei
 int Zbor::numarZboruri=0;
+
 // Clasa derivata pentru zboruri interne, care adauga o taxa interna
 class ZborIntern : public Zbor {
 private:
@@ -68,13 +75,16 @@ public:
         if(taxaInterna>=0) this->taxaInterna=taxaInterna;
         else {this->taxaInterna=10.0; cout<<"Taxa invalida!\n";}
     }
+
     // Calculeaza pretul final incluzand taxa interna
     double pretFinal() const override {return pret+taxaInterna;}
+
     // Afiseaza detaliile specifice unui zbor intern
     void afiseaza() const override {
-        cout<<"[Intern] "<<cod<<" -> "<<destinatie<<" | Baza: "<<pret<<" + Taxa: "<<taxaInterna<<" = "<<pretFinal()<<" EUR\n";
+        cout<<"Tip zbor: Intern        "<<cod<<" -> "<<destinatie<<" -> Pret de baza: "<<pret<<" + Taxa: "<<taxaInterna<<" = "<<pretFinal()<<" EUR\n";
     }
 };
+
 // Clasa derivata pentru zboruri internationale, care adauga o taxa de exterior
 class ZborInternational : public Zbor {
 private:
@@ -86,40 +96,48 @@ public:
         if(taxaExterior>=0) this->taxaExterior=taxaExterior;
         else {this->taxaExterior=30.0; cout<<"Taxa invalida!\n";}
     }
+
     // Calculeaza pretul final incluzand taxa de exterior
     double pretFinal() const override {return pret+taxaExterior;}
 
     // Afiseaza detaliile specifice unui zbor international
     void afiseaza() const override {
-        cout<<"[International] "<<cod<<" -> "<<destinatie<<" | Baza: "<<pret<<" + Taxa ext: "<<taxaExterior<<" = "<<pretFinal()<<" EUR\n";
+        cout<<"Tip zbor: International "<<cod<<" -> "<<destinatie<<" -> Pret de baza: "<<pret<<" + Taxa ext: "<<taxaExterior<<" = "<<pretFinal()<<" EUR\n";
     }
 };
+
 // Clasa de gestiune care detine si opereaza colectia de zboruri prin pointeri la clasa de baza
 class Aeroport {
 private:
     vector<Zbor*> zboruri; // Retine pointeri catre ZborIntern / ZborInternational
+
     // Cauta pozitia unui zbor dupa cod; intoarce -1 daca nu este gasit
     int gasesteIndex(const string& cod) const {
         for(size_t i=0;i<zboruri.size();i++)
             if(zboruri[i]->getCod()==cod) return (int)i;
         return -1;
     }
+
 public:
     // Elibereaza toata memoria alocata dinamic pentru zboruri la distrugerea obiectului Aeroport
     ~Aeroport(){for(Zbor* z : zboruri) delete z;}
+
     // Adauga un pointer valid de zbor in vector
     void adauga(Zbor* z){if(z!=nullptr) zboruri.push_back(z);}
+
     // Afiseaza toate zborurile din lista folosind apel polimorfic
     void afiseazaToate() const {
         if(zboruri.empty()){cout<<"Nu exista zboruri.\n"; return;}
         for(size_t i=0;i<zboruri.size();i++){cout<<i+1<<". "; zboruri[i]->afiseaza();}
     }
+
     // Cauta si afiseaza un zbor dupa cod
     void cauta(const string& cod) const {
         int idx=gasesteIndex(cod);
         if(idx==-1) cout<<"Zborul nu exista.\n";
         else zboruri[idx]->afiseaza();
     }
+
     // Modifica pretul de baza al unui zbor existent, verificand ca noul pret sa fie pozitiv
     void modifica(const string& cod, double pretNou){
         int idx=gasesteIndex(cod);
@@ -128,6 +146,7 @@ public:
         zboruri[idx]->schimbaPret(pretNou);
         cout<<"Pret actualizat.\n";
     }
+
     // Sterge zborul din memorie (delete) si il elimina din vector
     void sterge(const string& cod){
         int idx=gasesteIndex(cod);
@@ -136,6 +155,7 @@ public:
         zboruri.erase(zboruri.begin()+idx);
         cout<<"Zbor sters.\n";
     }
+
     // Calculeaza si afiseaza statistici: numar zboruri, obiecte active, suma, medie si maxim
     void statistici() const {
         if(zboruri.empty()){cout<<"Nu exista date pentru statistici.\n"; return;}
@@ -152,6 +172,7 @@ public:
         cout<<"Pret mediu: "<<suma/zboruri.size()<<" EUR\n";
         cout<<"Cel mai scump zbor: "<<codMax<<" ("<<maxPret<<" EUR)\n";
     }
+
     // Incarca zboruri valide dintr-un fisier text (format: TIP COD DESTINATIE PRET TAXA)
     void citesteDinFisier(const string& numeFisier){
         ifstream fin(numeFisier);
@@ -164,6 +185,7 @@ public:
         }
         cout<<"Incarcate "<<contor<<" zboruri din "<<numeFisier<<".\n";
     }
+
     // Salveaza lista zborurilor si totalul estimat intr-un fisier raport
     void scrieRaport(const string& numeFisier) const {
         ofstream fout(numeFisier);
@@ -178,6 +200,7 @@ public:
         cout<<"Raport salvat in "<<numeFisier<<".\n";
     }
 };
+
 // Citeste o optiune intreaga din meniu; intoarce -1 daca intrarea nu este un numar valid
 int citesteOptiune(){
     int x;
@@ -185,6 +208,7 @@ int citesteOptiune(){
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     return x;
 }
+
 // Punctul de intrare: incarca datele initiale si ruleaza meniul interactiv pana la iesire (0)
 int main(){
     Aeroport aeroport;
