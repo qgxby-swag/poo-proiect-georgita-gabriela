@@ -1,4 +1,4 @@
-# Folosirea asistentului AI (`AI.md`)
+# Folosirea asistentului AI
 
 ## 15. Cele mai importante 5 cereri (prompturi)
 1. *"de ce folosesc virtual?"* — Am întrebat de ce pun `virtual` la metode și la destructorul din `Zbor`, ca să înțeleg cum funcționează polimorfismul și ștergerea corectă a obiectelor.
