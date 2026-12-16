@@ -13,7 +13,6 @@ Aplicatie consola in C++ pentru gestionarea zborurilor unei companii aeriene. Pr
 Cu `g++` (din terminal, in folderul proiectului):
 g++ -std=c++17 -Wall -Wextra main.cpp -o aeroport.exe
 ./aeroport.exe
-
 Sau in **Code::Blocks**: deschizi proiectul cu `main.cpp` si `date.in` in acelasi folder si apesi **Build and run** (`F9`).
 
 ## Exemplu de rulare
