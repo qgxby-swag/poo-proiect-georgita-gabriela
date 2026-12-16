@@ -32,5 +32,5 @@ Incarcate 2 zboruri din date.in.
 7. Salvare raport
 0. Iesire
 Optiune: 1
-1. [Intern] RO101 -> Bucuresti | Baza: 65 + Taxa: 10 = 75 EUR
-2. [International] RO312 -> Roma | Baza: 120 + Taxa ext: 35 = 155 EUR
+1. Intern RO101        -> Bucuresti ->Pret de Baza: 65 + Taxa: 10 = 75 EUR
+2. International RO312 -> Roma ->Pret de Baza: 120 + Taxa ext: 35 = 155 EUR
